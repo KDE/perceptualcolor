@@ -594,6 +594,14 @@
  * \l PerceptualColor::CustomColorPatch by using \c {Ctrl+C} and later
  * \c {Ctrl+V} without loosing precision (which is currently the case).
  *
+ * SHOULDHAVE \l PerceptualColor::SwatchBook:
+ * Drag-and-drop  support: Provide outgoing drag events for all
+ * non-empty color patches. Provide incoming drop events on all patches (empty
+ * and non-empty) when not in read-only mode. And provide the possibility to
+ * re-arrange the colors by drag-and-drop, either within a special editing mode
+ * or during normal operation (or would this incompatible or confusing
+ * together with our current selection fuctionality?)
+ *
  * NICETOHAVE Remove remaining usage of \c {ifndef MSVC_DLL}
  * which is used in unit tests to exclude some tests that would otherwise
  * fail to link on MSVC, probably because of missing symbol exports.
@@ -842,31 +850,9 @@
  * make it available in the public API or if it is better to abolish it,
  * supposing always \c {false}.
  *
- * SHOULDHAVE \l PerceptualColor::SwatchBook:
- * Drag-and-drop  support: Provide outgoing drag events for all
- * non-empty color patches. Provide incoming drop events on all patches (empty
- * and non-empty) when not in read-only mode. And provide the possibility to
- * re-arrange the colors by drag-and-drop, either within a special editing mode
- * or during normal operation (or would this incompatible or confusing
- * together with our current selection fuctionality?)
- *
- * SHOULDHAVE \l PerceptualColor::SwatchBook:
- * Test how the context menu key works in this class (and maybe also test it
- * in other widgets). Does it trigger a mouse event or a key event?
- *
  * NICETOHAVE \l PerceptualColor::RgbColor:
  * Implement our own conversions from RGB to HSL etc. to
  * get higher precsion than we currently get by relying on QColor.
- *
- * SHOULDHAVE \l PerceptualColor::toQColor:
- * There is no standard mime type for color. But we should
- * support more than the current formats. Especially text(), html() and
- * text/css should be read and interpreted as CSS Color.
- *
- * SHOULDHAVE \l PerceptualColor::toQColor:
- * Provide support not only for drag-and-drop, but also for
- * the clipboard, which uses the same mime-encoded data types. For example
- * support for Ctrl+V to paste from the clipboard.
  *
  * SHOULDHAVE \l PerceptualColor::transparencyBackground:
  * The function \l PerceptualColor::transparencyBackground should
