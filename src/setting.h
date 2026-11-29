@@ -12,7 +12,9 @@
 #include <qtypes.h>
 #include <qvariant.h>
 #include <type_traits>
+#include <utility>
 
+#include "logging.h"
 #include "settingbase.h"
 #include "settings.h"
 
@@ -132,6 +134,35 @@ template<typename T>
 Setting<T>::Setting(const QString &key, Settings *settings, QObject *parent)
     : SettingBase(key, settings, parent)
 {
+    for (const QChar ch : key) {
+        if ((ch.unicode() < u'a' || ch.unicode() > u'z') && ch.unicode() != u'/') {
+            qCWarning(logging).noquote() //
+                << QStringLiteral(
+                       "Setting key '%1' is invalid: expected using only "
+                       "lowercase ASCII letters 'a'-'z' and group "
+                       "separator '/'.")
+                       .arg(key);
+            break;
+        }
+    }
+    const QList<QStringView> parts = QStringView{key}.split(u'/');
+    if (parts.size() < 2) {
+        qCWarning(logging).noquote() //
+            << QStringLiteral(
+                   "Setting key '%1' is invalid: "
+                   "expected 'group/key' (or nested 'group/subgroup/key').")
+                   .arg(key);
+    }
+    for (const QStringView part : std::as_const(parts)) {
+        if (part.isEmpty()) {
+            qCWarning(logging).noquote() //
+                << QStringLiteral(
+                       "Setting key '%1' is invalid: expected non-empty "
+                       "'group/key' (or nested 'group/subgroup/key').")
+                       .arg(key);
+        }
+    }
+
     if constexpr (m_isEnum) {
         static_assert( //
             sizeof(T) <= sizeof(int), //
