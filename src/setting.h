@@ -7,6 +7,7 @@
 #include <qbytearray.h>
 #include <qmetaobject.h>
 #include <qmetatype.h>
+#include <qregularexpression.h>
 #include <qstring.h>
 #include <qtmetamacros.h>
 #include <qtypes.h>
@@ -107,10 +108,6 @@ private:
     Setting &operator=(const Setting &) = delete;
 
     /*!
-     * \brief If the type is an enum type or not. */
-    static constexpr bool m_isEnum = std::is_enum_v<T>;
-
-    /*!
      * \brief Meta data for enum types. */
     QMetaEnum m_qMetaEnum;
 
@@ -134,53 +131,21 @@ template<typename T>
 Setting<T>::Setting(const QString &key, Settings *settings, QObject *parent)
     : SettingBase(key, settings, parent)
 {
-    for (const QChar ch : key) {
-        if ((ch.unicode() < u'a' || ch.unicode() > u'z') && ch.unicode() != u'/') {
-            qCWarning(logging).noquote() //
-                << QStringLiteral(
-                       "Setting key '%1' is invalid: expected using only "
-                       "lowercase ASCII letters 'a'-'z' and group "
-                       "separator '/'.")
-                       .arg(key);
-            break;
-        }
-    }
-    const QList<QStringView> parts = QStringView{key}.split(u'/');
-    if (parts.size() < 2) {
+    static const QRegularExpression validKeyPattern( //
+        QStringLiteral(R"(^[a-z]+(?:/[a-z]+)+$)"), //
+        QRegularExpression::UseUnicodePropertiesOption);
+    if (!validKeyPattern.match(key).hasMatch()) {
         qCWarning(logging).noquote() //
             << QStringLiteral(
-                   "Setting key '%1' is invalid: "
-                   "expected 'group/key' (or nested 'group/subgroup/key').")
+                   "Setting key '%1' is invalid: expected non-empty "
+                   "'group/key' (or nested 'group/subgroup/key') using only "
+                   "lowercase ASCII letters 'a'-'z' and group separator '/'.")
                    .arg(key);
-    }
-    for (const QStringView part : std::as_const(parts)) {
-        if (part.isEmpty()) {
-            qCWarning(logging).noquote() //
-                << QStringLiteral(
-                       "Setting key '%1' is invalid: expected non-empty "
-                       "'group/key' (or nested 'group/subgroup/key').")
-                       .arg(key);
-        }
-    }
-
-    if constexpr (m_isEnum) {
-        static_assert( //
-            sizeof(T) <= sizeof(int), //
-            // Reason: We do conversions using QMetaEnum, which uses “int”
-            // up to Qt 6.8. (Starting with Qt 6.9, quint64 is also available.)
-            "Class template 'Setting': If 'typename T' is an enum, its "
-            "underlying type must not exceed the size of 'int'."
-            // signed/unsigned does not matter for QMetaEnum!
-        );
     }
 
     // QSettings seems to use indirectly QMetaType::load() which requires
     // to register all custom types as QMetaType.
     qRegisterMetaType<T>();
-
-    if constexpr (m_isEnum) {
-        m_qMetaEnum = QMetaEnum::fromType<T>();
-    }
 
     // Initialize the internal value:
     updateFromQSettings();
@@ -213,17 +178,7 @@ void Setting<T>::updateFromQSettings()
 
     // Get new value.
     const QVariant newValueVariant = underlyingQSettings()->value(m_key);
-    T newValue;
-    if constexpr (m_isEnum) {
-        const QByteArray byteArray = newValueVariant.toString().toUtf8();
-        const int enumInteger = //
-            byteArray.isEmpty() //
-            ? 0 //
-            : m_qMetaEnum.keysToValue(byteArray.constData());
-        newValue = static_cast<T>(enumInteger);
-    } else {
-        newValue = newValueVariant.value<T>();
-    }
+    T newValue = newValueVariant.value<T>();
 
     // Apply new value.
     if (newValue != m_value) {
@@ -243,15 +198,8 @@ void Setting<T>::setValue(const T &newValue)
 {
     if (newValue != m_value) {
         m_value = newValue;
-        if constexpr (m_isEnum) {
-            const auto newValueAsIntegral = static_cast<quint64>(newValue);
-            const QString string = QString::fromUtf8( //
-                m_qMetaEnum.valueToKeys(newValueAsIntegral));
-            underlyingQSettings()->setValue(m_key, string);
-        } else {
-            const auto newVariant = QVariant::fromValue<T>(m_value);
-            underlyingQSettings()->setValue(m_key, newVariant);
-        }
+        const auto newVariant = QVariant::fromValue<T>(m_value);
+        underlyingQSettings()->setValue(m_key, newVariant);
         Q_EMIT valueChanged();
     }
 }

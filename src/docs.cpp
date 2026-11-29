@@ -551,15 +551,6 @@
  * of \l PerceptualColor::AbstractDiagram which would have to become public API
  * then.
  *
- * SHOWSTOPPER \l PerceptualColor::Setting and \l PerceptualColor::Settings
- * have support for enum. However, it is converted to the canonical name of
- * the enum value. This is nice, because it makes the INI human-readable, but
- * what if the value is invalid and there is no canonical name? Or if it is a
- * flag and for the given combination does not exist a canonical name? The
- * current implementation breaks in these cases. Additionally: Semi-automatic
- * QDebug() support for all enums would be great and the current
- * \l PerceptualColor::Setting code might help there.
- *
  * SHOWSTOPPER Define the precision of this library. We allow
  * changing the number of decimals in the \l PerceptualColor::ColorDialog
  * though this does not change the internal precision of dialog.
