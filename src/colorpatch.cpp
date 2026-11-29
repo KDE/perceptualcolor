@@ -45,7 +45,7 @@ namespace PerceptualColor
  * \a parent The parent of the widget, if any
  */
 ColorPatch::ColorPatch(QWidget *parent)
-    : AbstractDiagram(parent)
+    : QWidget(parent)
     , d_pointer(new ColorPatchPrivate(this))
 {
     setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
@@ -334,7 +334,7 @@ QPixmap ColorPatchPrivate::renderPixmap(const ImageParameters &parameters) const
  */
 void ColorPatch::paintEvent(QPaintEvent *eventParameter)
 {
-    AbstractDiagram::paintEvent(eventParameter);
+    QWidget::paintEvent(eventParameter);
 
     // Initialization
     QPainter widgetPainter(this);
@@ -474,7 +474,7 @@ QPixmap ColorPatch::dragDropPixmap() const
  */
 bool ColorPatch::event(QEvent *eventParameter)
 {
-    return AbstractDiagram::event(eventParameter);
+    return QWidget::event(eventParameter);
 }
 
 } // namespace PerceptualColor

@@ -46,7 +46,7 @@ class ColorPatchPrivate;
  *
  * \snippet testcolorpatch.cpp ColorPatch Bigger minimum size
  */
-class PERCEPTUALCOLOR_IMPORTEXPORT ColorPatch : public AbstractDiagram
+class PERCEPTUALCOLOR_IMPORTEXPORT ColorPatch : public QWidget
 {
     // NOTE This class is API-compatible with the legacy
     // https://api.kde.org/legacy/4.12-api/kdelibs-apidocs/kdeui/html/classKColorPatch.html

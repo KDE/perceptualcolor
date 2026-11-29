@@ -543,12 +543,13 @@
  * \c {-DADDITIONAL_WARNINGS=ON -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=FALSE
  * -DCMAKE_CXX_COMPILER=clazy}.
  *
- * SHOWSTOPPER Get rid of \l PerceptualColor::AbstractDiagram in favour of
- * composition or a mixin or free functions. Otherwise,
- * \l PerceptualColor::AbstractDiagram must become part of the public API,
- * because \l PerceptualColor::ColorPatch inherits from it and
- * \l PerceptualColor::ColorPatch is public API, which is broken as long as
- * \l PerceptualColor::AbstractDiagram stays private.
+ * NICETOHAVE Get rid of \l PerceptualColor::AbstractDiagram in favour of
+ * composition or a mixin into the pimpl private class or free functions.
+ * This is important to be able to move in the future current child classes
+ * of \l PerceptualColor::AbstractDiagram from the private to the public API,
+ * without leaking implementation details
+ * of \l PerceptualColor::AbstractDiagram which would have to become public API
+ * then.
  *
  * SHOWSTOPPER \l PerceptualColor::Setting and \l PerceptualColor::Settings
  * have support for enum. However, it is converted to the canonical name of
