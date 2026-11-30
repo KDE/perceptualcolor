@@ -4,16 +4,16 @@
 #ifndef PERCEPTUALCOLOR_SETTING_H
 #define PERCEPTUALCOLOR_SETTING_H
 
-#include <qbytearray.h>
+#include <qdebug.h>
+#include <qlogging.h>
+#include <qloggingcategory.h>
 #include <qmetaobject.h>
 #include <qmetatype.h>
 #include <qregularexpression.h>
 #include <qstring.h>
+#include <qstringliteral.h>
 #include <qtmetamacros.h>
-#include <qtypes.h>
 #include <qvariant.h>
-#include <type_traits>
-#include <utility>
 
 #include "logging.h"
 #include "settingbase.h"

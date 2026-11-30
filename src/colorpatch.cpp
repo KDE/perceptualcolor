@@ -35,8 +35,6 @@
 #include <qstyle.h>
 #include <qstyleoption.h>
 
-class QWidget;
-
 namespace PerceptualColor
 {
 /*!

@@ -4,14 +4,13 @@
 #ifndef PERCEPTUALCOLOR_COLORPATCH_H
 #define PERCEPTUALCOLOR_COLORPATCH_H
 
-#include "abstractdiagram.h"
 #include "constpropagatinguniquepointer.h"
 #include "importexport.h"
 #include <qcolor.h>
 #include <qpixmap.h>
 #include <qtclasshelpermacros.h>
-class QWidget;
 #include <qtmetamacros.h>
+#include <qwidget.h>
 
 namespace PerceptualColor
 {
