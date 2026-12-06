@@ -38,6 +38,13 @@ private:
     // library: Use a value different application name:
     static inline constexpr QStringView application{u"libperceptualcolortestsettings"};
 
+    enum class DummyEnumClass {
+        firstValue,
+        secondValue,
+        thirdValue
+    };
+    Q_ENUM(DummyEnumClass)
+
 private Q_SLOTS:
     void initTestCase()
     {
@@ -139,6 +146,39 @@ private Q_SLOTS:
         QCOMPARE(mySettings.m_qSettings.organizationName(), organization);
         QCOMPARE(mySettings.m_qSettings.applicationName(), application);
         QCOMPARE(mySettings.m_qSettings.scope(), QSettings::UserScope);
+    }
+
+    void testEnum()
+    {
+        {
+            Settings mySettings(QSettings::UserScope, //
+                                organization.toString(), //
+                                application.toString());
+
+            Setting<DummyEnumClass> myDummyEnumClass(QStringLiteral("colordialog/swatchbookpage"), &mySettings);
+
+            myDummyEnumClass.setValue(DummyEnumClass::thirdValue);
+            QCOMPARE(myDummyEnumClass.value(), DummyEnumClass::thirdValue);
+
+            mySettings.updateFromFile();
+            QCOMPARE(myDummyEnumClass.value(), DummyEnumClass::thirdValue);
+
+            myDummyEnumClass.setValue(DummyEnumClass::secondValue);
+            QCOMPARE(myDummyEnumClass.value(), DummyEnumClass::secondValue);
+
+            mySettings.updateFromFile();
+            QCOMPARE(myDummyEnumClass.value(), DummyEnumClass::secondValue);
+        }
+
+        {
+            Settings mySettings(QSettings::UserScope, //
+                                organization.toString(), //
+                                application.toString());
+
+            Setting<DummyEnumClass> myDummyEnumClass(QStringLiteral("colordialog/swatchbookpage"), &mySettings);
+
+            QCOMPARE(myDummyEnumClass.value(), DummyEnumClass::secondValue);
+        }
     }
 };
 

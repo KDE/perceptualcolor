@@ -24,6 +24,7 @@
 #include <qvariant.h>
 #include <type_traits>
 
+#include "perceptualcolornamespace.h"
 #include "settingbase.h"
 #include "settings.h"
 
@@ -232,6 +233,48 @@ private Q_SLOTS:
         someEnum.updateFromQSettings();
         QCOMPARE(someEnum.m_value, MyEnum::negative);
         QCOMPARE(someEnum.value(), MyEnum::negative);
+    }
+
+    void testUpdateFromOtherSettingsWithEnum()
+    {
+        Settings mySettings(QSettings::UserScope, //
+                            organization.toString(), //
+                            application.toString());
+
+        const QString key = QStringLiteral("group/testupdatefromotherenumsetting");
+        Setting<ColorModel> someEnum(key, //
+                                     &mySettings);
+
+        someEnum.setValue(ColorModel::CielchD50);
+        QCOMPARE(someEnum.m_value, ColorModel::CielchD50);
+        QCOMPARE(someEnum.value(), ColorModel::CielchD50);
+
+        someEnum.underlyingQSettings()->setValue( //
+            key, //
+            QVariant::fromValue(ColorModel::OklabD65));
+        QCOMPARE(someEnum.m_value, ColorModel::CielchD50);
+        QCOMPARE(someEnum.value(), ColorModel::CielchD50);
+        someEnum.updateFromQSettings();
+        QCOMPARE(someEnum.m_value, ColorModel::OklabD65);
+        QCOMPARE(someEnum.value(), ColorModel::OklabD65);
+
+        someEnum.underlyingQSettings()->setValue( //
+            key, //
+            QVariant::fromValue(ColorModel::SRgb_1));
+        QCOMPARE(someEnum.m_value, ColorModel::OklabD65);
+        QCOMPARE(someEnum.value(), ColorModel::OklabD65);
+        someEnum.updateFromQSettings();
+        QCOMPARE(someEnum.m_value, ColorModel::SRgb_1);
+        QCOMPARE(someEnum.value(), ColorModel::SRgb_1);
+
+        someEnum.underlyingQSettings()->setValue( //
+            key, //
+            QVariant::fromValue(ColorModel::XyzD65_1));
+        QCOMPARE(someEnum.m_value, ColorModel::SRgb_1);
+        QCOMPARE(someEnum.value(), ColorModel::SRgb_1);
+        someEnum.updateFromQSettings();
+        QCOMPARE(someEnum.m_value, ColorModel::XyzD65_1);
+        QCOMPARE(someEnum.value(), ColorModel::XyzD65_1);
     }
 #endif
 };
