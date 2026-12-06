@@ -110,7 +110,7 @@ private Q_SLOTS:
                             organization.toString(), //
                             application.toString());
 
-        Setting<QString> tab(QStringLiteral("group/testSetting"), &mySettings);
+        Setting<QString> tab(QStringLiteral("group/testsetting"), &mySettings);
 
         const QString newTab1 = QStringLiteral("testTab");
         tab.setValue(newTab1);

@@ -147,7 +147,7 @@ private Q_SLOTS:
                             organization.toString(), //
                             application.toString());
 
-        Setting<QString> tab(QStringLiteral("group/testSetting"), &mySettings);
+        Setting<QString> tab(QStringLiteral("group/testsetting"), &mySettings);
 
         const QString newTab1 = QStringLiteral("testTab");
         tab.setValue(newTab1);
@@ -173,7 +173,7 @@ private Q_SLOTS:
                             organization.toString(), //
                             application.toString());
 
-        const QString key = QStringLiteral("group/testUpdateFromSetting");
+        const QString key = QStringLiteral("group/testupdatefromsetting");
         Setting<QString> tab(key, //
                              &mySettings);
 
@@ -198,7 +198,7 @@ private Q_SLOTS:
                             organization.toString(), //
                             application.toString());
 
-        const QString key = QStringLiteral("group/testUpdateFromEnumSetting");
+        const QString key = QStringLiteral("group/testupdatefromenumsetting");
         Setting<MyEnum> someEnum(key, //
                                  &mySettings);
 
