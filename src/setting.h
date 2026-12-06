@@ -108,8 +108,8 @@ private:
     Setting &operator=(const Setting &) = delete;
 
     /*!
-     * \brief Meta data for enum types. */
-    QMetaEnum m_qMetaEnum;
+     * \brief If the type is an enum type or not. */
+    static constexpr bool m_isEnum = std::is_enum_v<T>;
 
     /*!
      * \brief Internal storage for the value. */
@@ -178,7 +178,16 @@ void Setting<T>::updateFromQSettings()
 
     // Get new value.
     const QVariant newValueVariant = underlyingQSettings()->value(m_key);
-    T newValue = newValueVariant.value<T>();
+    T newValue;
+    if constexpr (m_isEnum) {
+        // QVariant/QSettings would happily accept an enum class value, but
+        // reading back from the settings file would be broken. Therefore
+        // type casting explicitly to the underlyin type.
+        using Underlying = std::underlying_type_t<T>;
+        newValue = static_cast<T>(newValueVariant.value<Underlying>());
+    } else {
+        newValue = newValueVariant.value<T>();
+    }
 
     // Apply new value.
     if (newValue != m_value) {
@@ -198,8 +207,19 @@ void Setting<T>::setValue(const T &newValue)
 {
     if (newValue != m_value) {
         m_value = newValue;
-        const auto newVariant = QVariant::fromValue<T>(m_value);
-        underlyingQSettings()->setValue(m_key, newVariant);
+        if constexpr (m_isEnum) {
+            // QVariant/QSettings would happily accept an enum class value, but
+            // reading back from the settings file would be broken. Therefore
+            // type casting explicitly to the underlyin type.
+            using Underlying = std::underlying_type_t<T>;
+            const auto newVariant = QVariant::fromValue<Underlying>( //
+                static_cast<Underlying>(m_value));
+            underlyingQSettings()->setValue(m_key, newVariant);
+        } else {
+            const auto newVariant = QVariant::fromValue<T>( //
+                m_value);
+            underlyingQSettings()->setValue(m_key, newVariant);
+        }
         Q_EMIT valueChanged();
     }
 }
