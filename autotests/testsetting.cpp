@@ -6,7 +6,6 @@
 #include "setting.h"
 
 #include <limits>
-#include <qdebug.h>
 #include <qfile.h>
 #include <qobject.h>
 #include <qobjectdefs.h>

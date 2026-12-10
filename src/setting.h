@@ -7,13 +7,13 @@
 #include <qdebug.h>
 #include <qlogging.h>
 #include <qloggingcategory.h>
-#include <qmetaobject.h>
 #include <qmetatype.h>
 #include <qregularexpression.h>
 #include <qstring.h>
 #include <qstringliteral.h>
 #include <qtmetamacros.h>
 #include <qvariant.h>
+#include <type_traits>
 
 #include "logging.h"
 #include "settingbase.h"

@@ -19,6 +19,7 @@
 #include <qtestcase.h>
 #include <qtmetamacros.h>
 #include <qtpreprocessorsupport.h>
+#include <qtypeinfo.h>
 
 namespace PerceptualColor
 {

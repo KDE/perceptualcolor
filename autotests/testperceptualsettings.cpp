@@ -23,6 +23,7 @@
 #include <qtmetamacros.h>
 #include <qtpreprocessorsupport.h>
 #include <qtypeinfo.h>
+#include <utility>
 
 static void snippet01()
 {
