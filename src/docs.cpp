@@ -507,6 +507,9 @@
  *
  * \title General to-do list with ideas or issues
  *
+ * SHOULDHAVE Use ECMInstalledLibraryCheck like in
+ * https://invent.kde.org/frameworks/frameworkintegration/-/commit/ac48ec1b83ee386b4d902e3123a4790b6dccf1cc
+ *
  * NICETOHAVE We have \c {setAttribute(Qt::WA_Hover);} in the constructors of
  * \l PerceptualColor::ColorPatch and \l PerceptualColor::SwatchBook. That
  * allows the Breeze and Oxygen QStyle to draw a focus indicator on mouse
