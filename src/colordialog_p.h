@@ -288,7 +288,7 @@ public:
     /*!
      * \brief The color space into which the gamut will be projected.
      */
-    const LchSpace m_projectionSpace = LchSpace::CielchD50;
+    const LchSpace m_projectionSpace = LchSpace::Oklch;
     /*!
      * \brief The corresponding \l ColorModel value
      * for \l m_projectionSpace.

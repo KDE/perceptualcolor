@@ -2839,6 +2839,15 @@ private Q_SLOTS:
         QCOMPARE(dialog.d_pointer->smallRangeDecimals(), 2);
     }
 
+#ifndef MSVC_DLL
+    void testProjectionSpace()
+    {
+        ColorDialog dialog;
+
+        QCOMPARE(dialog.d_pointer->m_projectionSpace, LchSpace::Oklch);
+    }
+#endif
+
 private:
     void unused()
     {
