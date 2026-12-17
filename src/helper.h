@@ -41,7 +41,7 @@ class QSize;
 namespace PerceptualColor
 {
 
-[[nodiscard]] QString fromMnemonicToRichText(const QString &mnemonicText);
+[[nodiscard]] QString fromPlainMnemonicToRichText(const QString &mnemonicText);
 
 [[nodiscard]] bool isDarkColorScheme();
 

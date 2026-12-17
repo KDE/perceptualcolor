@@ -25,6 +25,7 @@
 #include <qpoint.h>
 #include <qrect.h>
 #include <qsize.h>
+#include <qstringbuilder.h>
 #include <qstringliteral.h>
 #include <qstyle.h>
 #include <qstyleoption.h>
@@ -289,67 +290,86 @@ QIcon qIconFromTheme(const QIcon::ThemeIcon nativeIcon, const QStringList &names
 }
 
 /*!
+ * \brief Converts plain text containing mnemonics into rich text that
+ * underlines the resolved mnemonic character.
  *
+ * Some Qt APIs interpret mnemonics (for example,
+ * \c {QPushButton::setText("T&est")} displays \e Test without \c {'&'} and
+ * underlines \c {'e'} when the current Qt platform theme and the current
+ * \c {QStyle} support it), while treating the input as plain text so any
+ * rich-text tags would appear literally. Other APIs expect rich text and
+ * interpret HTML tags without resolving mnemonics (for example,
+ * \c {QWidget::setToolTip("T<u>e</u>st")}).
  *
- * \brief Converts text with mnemonics to rich text rendering the mnemonics.
+ * This helper function returns an HTML-escaped rich-text string where
+ * \c {"&&"} becomes \c {"&amp;"}, stray \c {'&'} characters are omitted, and
+ * the character matching the shortcut key resolved by
+ * \c {QKeySequence::mnemonic()} is wrapped in \c {<u>…</u>} independently of
+ * \c {QStyle} support. Note that \c {QKeySequence::mnemonic()} returns an
+ * empty \c {QKeySequence} on Qt platform themes that do not support
+ * mnemonics (e.g. macOS), so on these themes nothing will be underlined.
  *
- * At some places in Qt, mnemonics are used. For example, setting
- * \c {QPushButton::setText()} to "T&est" will make appear the text
- * "Test". If mnemonic support is enabled in the current platform theme,
- * the "e" is underlined.
+ * \a mnemonicText Plain text that may contain mnemonic markers
+ * (\c {'&'}). Any existing markup (such as \c {'<'} or \c {'>'}) is treated
+ * as plain text and HTML-escaped rather than parsed as rich text.
  *
- * At some other places in Qt, rich text is used. For example, setting
- * \c {QWidget::setToolTip()} to "T<u>e</u>st" will make appear the text
- * "Test", but with the "e" underlined.
- *
- * \a mnemonicText A text that might contain mnemonics
- *
- * Returns a rich text that will render in rich-text-functions with the same
- * rendering as if the mnemonic text would have been
- * used in mnemonic-functions: If currently in the platform theme,
- * auto-mnemonics are enabled, the mnemonics are underlined. Otherwise,
- * the mnemonics are not underlined nor is the “&” character visible
- *
- * \note This function mimics Qt’s algorithm form mnemonic rendering quite
- * well, but there might be subtile differences in corner cases. Like Qt,
- * this function accepts multiple occurrences of "&" in the same string, even
- * before different characters, and underlines all of them, though
- * \c {QKeySequence::mnemonic()} will return only one of them as
- * shortcut. */
-QString fromMnemonicToRichText(const QString &mnemonicText)
+ * \note This differs from Qt’s widget mnemonic rendering: it evaluates
+ * \c {QKeySequence::mnemonic()} and only underlines the \c {'&'}-prefixed
+ * character matching that key (case-insensitively), rather than every
+ * \c {'&'}-prefixed character. Underlining is always emitted, independently
+ * of \c {QStyle::SH_UnderlineShortcut}.
+ */
+QString fromPlainMnemonicToRichText(const QString &mnemonicText)
 {
-    QString result;
-
-    const bool doUnderline = !QKeySequence::mnemonic(mnemonicText).isEmpty();
-    const auto underlineStart = doUnderline ? QStringLiteral("<u>") : QString();
-    const auto underlineStop = doUnderline ? QStringLiteral("</u>") : QString();
-
-    bool underlineNextChar = false;
-    for (int i = 0; i < mnemonicText.length(); ++i) {
-        if (mnemonicText[i] == QStringLiteral("&")) {
-            const auto nextChar = //
-                (i + 1 < mnemonicText.length()) //
-                ? mnemonicText[i + 1]
-                : QChar();
-            if (nextChar == QStringLiteral("&")) {
-                // Double ampersand: Escape the "&"
-                result.append(QStringLiteral("&"));
-                i++; // Skip the second "&"
-            } else {
-                // Single ampersand: Start underline
-                underlineNextChar = true;
-            }
-        } else {
-            if (underlineNextChar) {
-                // End underline
-                result.append(underlineStart);
-                result.append(mnemonicText[i]);
-                result.append(underlineStop);
-                underlineNextChar = false;
-            } else {
-                result.append(mnemonicText[i]);
+    const auto shortcutSequence = QKeySequence::mnemonic(mnemonicText);
+    std::optional<QChar> mnemonicKey;
+    if (shortcutSequence.count() == 1) {
+        // Get a single key without modifier keys
+        const auto temp = QKeySequence(shortcutSequence[0].key()).toString();
+        if (temp.length() == 1) {
+            const auto mnemonicKeyCandidate = temp[0];
+            if (!mnemonicKeyCandidate.isNull()) {
+                mnemonicKey = mnemonicKeyCandidate;
             }
         }
+    }
+
+    QString result;
+    result.reserve(mnemonicText.size());
+    for (qsizetype i = 0; i < mnemonicText.size(); ++i) {
+        const QChar ch = mnemonicText.at(i);
+
+        if (ch != QChar(u'&')) {
+            result.append(QString(ch).toHtmlEscaped());
+            continue;
+        }
+
+        if (i + 1 >= mnemonicText.size()) {
+            break; // Trailing '&' ignorieren
+        }
+
+        const QChar next = mnemonicText.at(i + 1);
+        ++i; // Consume the next character
+
+        if (next == QChar(u'&')) {
+            result.append(QStringLiteral("&amp;"));
+            continue;
+        }
+
+        if (mnemonicKey.has_value()) {
+            const auto mnemonicKeyValue = mnemonicKey.value_or(QChar());
+            if (next.toLower() == mnemonicKeyValue.toLower()) {
+                result.append(QStringLiteral("<u>") //
+                              + QString(next).toHtmlEscaped() //
+                              + QStringLiteral("</u>"));
+                continue;
+            }
+        }
+
+        // Otherwise, we have a '&' before some character that is neither
+        // another '&' nor an upper case or lower case variant of the
+        // mnemonic key. This '&' will simply be ignored.
+        result.append(QString(next).toHtmlEscaped());
     }
 
     return result;

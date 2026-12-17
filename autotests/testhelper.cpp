@@ -520,62 +520,87 @@ private Q_SLOTS:
         Q_UNUSED(icon)
     }
 
-    void testFromMnemonicToRichTextWithAutoMnemonic()
+    void testFromPlainMnemonicToRichTextWithAutoMnemonic()
     {
         // Make sure to have mnemonics (like Qt::ALT+Qt::Key_X for "E&xit")
         // enabled, also on platforms that disable it by default.
         qt_set_sequence_auto_mnemonic(true);
-        QCOMPARE(fromMnemonicToRichText(QString()), //
+        QCOMPARE(fromPlainMnemonicToRichText(QString()), //
                  QString());
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("A")), //
                  QStringLiteral("A"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&A")), //
                  QStringLiteral("<u>A</u>"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("x&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("x&A")), //
                  QStringLiteral("x<u>A</u>"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&Ax")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&Ax")), //
                  QStringLiteral("<u>A</u>x"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("& ")), //
-                 QStringLiteral("<u> </u>"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&Ax&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&Ax&A")), //
                  QStringLiteral("<u>A</u>x<u>A</u>"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&&")), //
-                 QStringLiteral("&"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A&&x")), //
-                 QStringLiteral("<u>A</u>&x"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A&&x")), //
-                 QStringLiteral("<u>A</u>&x"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("T&est && T&es&t")), //
-                 QStringLiteral("T<u>e</u>st & T<u>e</u>s<u>t</u>"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&&")), //
+                 QStringLiteral("&amp;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&A&&x")), //
+                 QStringLiteral("<u>A</u>&amp;x"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("T&est && T&es&t")), //
+                 QStringLiteral("T<u>e</u>st &amp; T<u>e</u>st"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("T&")), //
+                 QStringLiteral("T"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&")), //
+                 QString());
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral(" ")), //
+                 QStringLiteral(" "));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("<")), //
+                 QStringLiteral("&lt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral(">")), //
+                 QStringLiteral("&gt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("\"")), //
+                 QStringLiteral("&quot;"));
     }
 
-    void testFromMnemonicToRichTextWithoutAutoMnemonic()
+    void testFromPlainMnemonicToRichTextWithoutAutoMnemonic()
     {
         // Make sure to have mnemonics (like Qt::ALT+Qt::Key_X for "E&xit")
         // disabled, also on platforms that enable it by default.
         qt_set_sequence_auto_mnemonic(false);
-        QCOMPARE(fromMnemonicToRichText(QString()), //
+        QCOMPARE(fromPlainMnemonicToRichText(QString()), //
                  QString());
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("A")), //
                  QStringLiteral("A"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&A")), //
                  QStringLiteral("A"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("x&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("x&A")), //
                  QStringLiteral("xA"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&Ax")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&Ax")), //
                  QStringLiteral("Ax"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("& ")), //
-                 QStringLiteral(" "));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&Ax&A")), //
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&Ax&A")), //
                  QStringLiteral("AxA"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&&")), //
-                 QStringLiteral("&"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A&&x")), //
-                 QStringLiteral("A&x"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("&A&&x")), //
-                 QStringLiteral("A&x"));
-        QCOMPARE(fromMnemonicToRichText(QStringLiteral("T&est && T&es&t")), //
-                 QStringLiteral("Test & Test"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&&")), //
+                 QStringLiteral("&amp;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&A&&x")), //
+                 QStringLiteral("A&amp;x"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("T&est && T&es&t")), //
+                 QStringLiteral("Test &amp; Test"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("T&")), //
+                 QStringLiteral("T"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&")), //
+                 QString());
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral(" ")), //
+                 QStringLiteral(" "));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("<")), //
+                 QStringLiteral("&lt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral(">")), //
+                 QStringLiteral("&gt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("\"")), //
+                 QStringLiteral("&quot;"));
+
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("& ")), //
+                 QStringLiteral(" "));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&<")), //
+                 QStringLiteral("&lt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&>")), //
+                 QStringLiteral("&gt;"));
+        QCOMPARE(fromPlainMnemonicToRichText(QStringLiteral("&\"")), //
+                 QStringLiteral("&quot;"));
     }
 
     void testIsDarkColorScheme()

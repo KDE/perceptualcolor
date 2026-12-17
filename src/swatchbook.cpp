@@ -101,7 +101,13 @@ void SwatchBookPrivate::retranslateUi()
     // on Windows. There does not seem to be a cross-platform solution
     // currently.
 
-    /*: @item Indicate the selected color in the swatch book. This symbol
+    // No way and no need to set Qt::TextFormat explicitly here:
+    // drawMark() always interprets text as Qt::TextFormat::PlainText,
+    // both before and after the default text format
+    // changes in Qt 6.13/6.14 per
+    // https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt
+
+    /*: @item/plain Indicate the selected color in the swatch book. This symbol
     should be translated to whatever symbol is most appropriate for “selected”
     in the translation language. Example symbols: ✓ U+2713 CHECK MARK.
     ✗ U+2717 BALLOT X. ✘ U+2718 HEAVY BALLOT X. ○ U+25CB WHITE CIRCLE.
@@ -111,7 +117,7 @@ void SwatchBookPrivate::retranslateUi()
     U+FE0E VARIATION SELECTOR-15 does not prevent colorful rendering.) */
     m_selectionMarkAvailableInCurrentFont = validateWithFont(tr("✓"));
 
-    /*: @item Indicate that you can click on this empty patch to add a new
+    /*: @item/plain Indicate that you can click on this empty patch to add a new
     color to it. This symbol should be translated to whatever symbol is most
     appropriate for “add” in the translation language. Do not use emoji
     characters as they may render colorful on some systems, so they will ignore
@@ -164,7 +170,13 @@ void SwatchBook::mousePressEvent(QMouseEvent *event)
             QMenu *menu = new QMenu(this);
             // Ensure proper cleanup when menu is closed
             menu->setAttribute(Qt::WA_DeleteOnClose);
-            /*: action:inmenu Appears in the context menu of swatches within
+            // No way and no need to set Qt::TextFormat explicitly here:
+            // QAction always interprets text as Qt::TextFormat::PlainText,
+            // both before and after the default text format
+            // changes in Qt 6.13/6.14 per
+            // https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt
+            /*: action:inmenu/plain Appears in
+            the context menu of swatches within
             the swatch book and provides the option to remove a swatch from the
             swatch book. */
             QAction *deleteAction = menu->addAction(tr("Delete"));

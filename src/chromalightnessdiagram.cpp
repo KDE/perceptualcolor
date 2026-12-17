@@ -72,7 +72,7 @@ namespace PerceptualColor
  * uic-generated code}. */
 void ChromaLightnessDiagramPrivate::retranslateUi()
 {
-    /*: @info:tooltip/plain In color diagrams, gamuts can take on unusual
+    /*: @info:tooltip/rich In color diagrams, gamuts can take on unusual
     shapes that may appear visually incorrect. For example, in a
     chroma‑lightness diagram of the sRGB gamut in Oklch projection at
     high‑chroma blue hues, the outline resembles a triangle as expected, but
@@ -85,6 +85,11 @@ void ChromaLightnessDiagramPrivate::retranslateUi()
         "The color gamut shows an unusual shape here, "
         "which is correct as defined by the projection.");
 
+    // No way and no need to set Qt::TextFormat explicitly here:
+    // QToolTip always interprets text as Qt::TextFormat::RichText,
+    // both before and after the default text format
+    // changes in Qt 6.13/6.14 per
+    // https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt
     m_infoButton->setToolTip(infoText);
 }
 

@@ -239,6 +239,13 @@ void CustomColorPatch::contextMenuEvent(QContextMenuEvent *eventParameter)
         QIcon::ThemeIcon::EditPaste, //
         QStringList(QStringLiteral("edit-paste")), //
         QString(QStringLiteral("clipboard")));
+
+    // No way and no need to set Qt::TextFormat explicitly here:
+    // QAction always interprets text as Qt::TextFormat::PlainText,
+    // both before and after the default text format
+    // changes in Qt 6.13/6.14 per
+    // https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt
+    /*: @action:inmenu/plain */
     QAction *pasteAction = menu.addAction(pasteIcon, tr("&Paste"));
     const auto pasteColor = d_pointer->fromMimeToCompleteColor( //
         QGuiApplication::clipboard()->mimeData());

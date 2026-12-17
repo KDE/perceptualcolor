@@ -105,52 +105,67 @@ namespace PerceptualColor
  */
 void ColorDialogPrivate::retranslateUi()
 {
+    // NOTE The default text format of QLabel and
+    // similar components changes in Qt 6.13/6.14 per
+    // https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt
+    // For maximum compatibility, we always explicitly state /plain or /rich
+    // in the semantic markup and on the code level, we use use
+    // ::setTextFormat() explicitly whereever available.
+
     /*: @item/plain Percentage value in a spinbox. Range: 0%–100%. */
     const QString percentageInSpinbox = tr("%1%");
 
     /*: @item/plain Arc-degree value in a spinbox. Range: 0°–360°. */
     const QString arcDegreeInSpinbox = tr("%1°");
 
-    /*: @label:spinbox Label for CIE’s CIELCH color model, based on Lightness,
+    m_cielchD50SpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain Label for
+    CIE’s CIELCH color model, based on Lightness,
     Chroma and Hue, and using the D50 illuminant as white point.*/
     m_cielchD50SpinBoxLabel->setText(tr("&CIELCH D50:"));
 
-    /*: @label:spinbox Label for Oklch color model, based on Lightness, Chroma,
+    m_oklchSpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain Label for
+    Oklch color model, based on Lightness, Chroma,
     Hue, and using the D65 illuminant as white point. */
     m_oklchSpinBoxLabel->setText(tr("O&klch:"));
 
-    /*: @label:spinbox Label for RGB color model, based on Red, Green, Blue. */
+    m_rgbSpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain Label for
+    RGB color model, based on Red, Green, Blue. */
     m_rgbSpinBoxLabel->setText(tr("&RGB:"));
 
-    /*: @label:textbox Label for hexadecimal RGB representation like #12ab45 */
+    m_rgbLineEditLabel->setTextFormat(Qt::PlainText);
+    /*: @label:textbox/plain Label for
+     hexadecimal RGB representation *like #12ab45 */
     m_rgbLineEditLabel->setText(tr("He&x:"));
 
     const int swatchBookIndex = m_tabWidget->indexOf(m_swatchBookWrapperWidget);
     if (swatchBookIndex >= 0) {
-        /*: @title:tab
+        /*: @title:tab/rich
         The tab contains swatch books showing colors. */
         const auto mnemonic = tr("&Swatch book");
         m_tabWidget->setTabToolTip( //
             swatchBookIndex, //
-            richTextMarker + fromMnemonicToRichText(mnemonic));
+            richTextMarker + fromPlainMnemonicToRichText(mnemonic));
         m_swatchBookTabShortcut->setKey(QKeySequence::mnemonic(mnemonic));
     }
 
     const int hueFirstIndex = m_tabWidget->indexOf(m_hueFirstWrapperWidget);
     if (hueFirstIndex >= 0) {
-        /*: @title:tab
+        /*: @title:tab/rich
         The tab contains a visual UI to choose first the hue, and in a
         second step chroma and lightness. */
         const auto mnemonic = tr("&Hue-based");
         m_tabWidget->setTabToolTip( //
             hueFirstIndex, //
-            richTextMarker + fromMnemonicToRichText(mnemonic));
+            richTextMarker + fromPlainMnemonicToRichText(mnemonic));
         m_hueFirstTabShortcut->setKey(QKeySequence::mnemonic(mnemonic));
     }
     const int lightnessFirstIndex = //
         m_tabWidget->indexOf(m_lightnessFirstWrapperWidget);
     if (lightnessFirstIndex >= 0) {
-        /*: @title:tab
+        /*: @title:tab/rich
         The tab contains a visual UI to choose first the lightness, and in a
         second step chroma and hue.
         “Lightness” is different from “brightness”/“value”
@@ -158,45 +173,48 @@ void ColorDialogPrivate::retranslateUi()
         const auto mnemonic = tr("&Lightness-based");
         m_tabWidget->setTabToolTip( //
             lightnessFirstIndex, //
-            richTextMarker + fromMnemonicToRichText(mnemonic));
+            richTextMarker + fromPlainMnemonicToRichText(mnemonic));
         m_lightnessFirstTabShortcut->setKey(QKeySequence::mnemonic(mnemonic));
     }
     const int numericIndex = //
         m_tabWidget->indexOf(m_numericalWidget);
     if (numericIndex >= 0) {
-        /*: @title:tab
+        /*: @title:tab/rich
         The tab contains a UI to describe the color with numbers: Spin boxes
         and line edits containing values like “#2A7845” or “RGB 85 45 12”. */
         const auto mnemonic = tr("&Numeric");
         m_tabWidget->setTabToolTip( //
             numericIndex, //
-            richTextMarker + fromMnemonicToRichText(mnemonic));
+            richTextMarker + fromPlainMnemonicToRichText(mnemonic));
         m_numericalTabShortcut->setKey(QKeySequence::mnemonic(mnemonic));
     }
 
-    /*: @label:spinbox HSL (hue, saturation, lightness) */
+    m_hslSpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain HSL (hue, saturation, lightness) */
     m_hslSpinBoxLabel->setText(tr("HS&L:"));
 
-    /*: @label:spinbox HSV (hue, saturation, value) and HSB (hue, saturation,
+    m_hsvSpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain HSV (hue, saturation, value) and HSB (hue, saturation,
     brightness) are two different names for the very same color model. */
     m_hsvSpinBoxLabel->setText(tr("HS&V/HSB:"));
 
-    /*: @label:spinbox HWB (hue, whiteness, blackness) */
+    m_hwbSpinBoxLabel->setTextFormat(Qt::PlainText);
+    /*: @label:spinbox/plain HWB (hue, whiteness, blackness) */
     m_hwbSpinBoxLabel->setText(tr("H&WB:"));
 
-    /*: @action:button */
+    /*: @action:button/plain */
     m_buttonOK->setText(tr("&OK"));
 
-    /*: @action:button */
+    /*: @action:button/plain */
     m_buttonCancel->setText(tr("&Cancel"));
-    /*: @info:tooltip Help text for RGB spinbox. */
+    /*: @info:tooltip/rich Help text for RGB spinbox. */
     m_rgbSpinBox->setToolTip( //
         richTextMarker
         + tr("<p>Red: 0⁠–⁠255</p>"
              "<p>Green: 0⁠–⁠255</p>"
              "<p>Blue: 0⁠–⁠255</p>"));
 
-    /*: @info:tooltip Help text for hexadecimal code. */
+    /*: @info:tooltip/rich Help text for hexadecimal code. */
     m_rgbLineEdit->setToolTip( //
         richTextMarker
         + tr("<p>Hexadecimal color code, as used in HTML: #RRGGBB</p>"
@@ -204,7 +222,7 @@ void ColorDialogPrivate::retranslateUi()
              "<p>GG: two-digit code for green: 00⁠–⁠FF</p>"
              "<p>BB: two-digit code for blue: 00⁠–⁠FF</p>"));
 
-    /*: @info:tooltip Help text for HSL (hue, saturation, lightness).
+    /*: @info:tooltip/rich Help text for HSL (hue, saturation, lightness).
     Saturation: 0 means something on the grey axis; 255 means something
     between the grey axis and the most colorful color. This is different
     from “chroma” and should therefore get a different translation.
@@ -216,7 +234,7 @@ void ColorDialogPrivate::retranslateUi()
                                   "<p>HSL-Saturation: 0%⁠–⁠100%</p>"
                                   "<p>Lightness: 0%⁠–⁠100%</p>"));
 
-    /*: @info:tooltip Help text for HWB (hue, whiteness, blackness).
+    /*: @info:tooltip/rich Help text for HWB (hue, whiteness, blackness).
     The idea behind is that the hue defines the pure (maximum colorful) color.
     Than, white color can be added, creating a “tint”. Or black color
     can be added, creating a “shade”. Or both can be added, creating a “tone“.
@@ -230,7 +248,7 @@ void ColorDialogPrivate::retranslateUi()
                                   "<p>Whiteness: 0%⁠–⁠100%</p>"
                                   "<p>Blackness: 0%⁠–⁠100%</p>"));
 
-    /*: @info:tooltip Help text for HSV/HSB. HSV (hue, saturation, value)
+    /*: @info:tooltip/rich Help text for HSV/HSB. HSV (hue, saturation, value)
     and HSB (hue, saturation, brightness) are two different names for the
     very same color model. Saturation: 0 means something between black and
     white; 255 means something between black and the most colorful color.
@@ -247,12 +265,13 @@ void ColorDialogPrivate::retranslateUi()
     m_alphaSpinBox->setPrefix(myPercentagePrefixSuffix.first);
     m_alphaSpinBox->setSuffix(myPercentagePrefixSuffix.second);
 
-    /*: @label:slider Accessible name for lightness slider. This is different
+    /*: @label:slider/plain Accessible
+    name for lightness slider. This is different
     from “brightness”/“value” and should therefore get a different
     translation. */
     m_lchLightnessSelector->setAccessibleName(tr("Lightness"));
 
-    /*: @info:tooltip Help text for CIELCH. “lightness” is different from
+    /*: @info:tooltip/rich Help text for CIELCH. “lightness” is different from
     “brightness”/“value” and should therefore get a different translation. */
     m_cielchD50SpinBox->setToolTip(richTextMarker
                                    + tr("<p>Lightness: 0%⁠–⁠100%</p>"
@@ -261,7 +280,7 @@ void ColorDialogPrivate::retranslateUi()
                                          .arg(cielchD50Values.maximumChroma));
 
     constexpr double maxOklchChroma = oklchValues.maximumChroma;
-    /*: @info:tooltip Help text for Oklch. “lightness” is different from
+    /*: @info:tooltip/rich Help text for Oklch. “lightness” is different from
     “brightness”/“value” and should therefore get a different translation. */
     m_oklchSpinBox->setToolTip(richTextMarker
                                + tr("<p>Lightness: %L1⁠–⁠%L2</p>"
@@ -273,13 +292,18 @@ void ColorDialogPrivate::retranslateUi()
                                      .arg(0., 0, 'f', smallRangeDecimals())
                                      .arg(maxOklchChroma, 0, 'f', smallRangeDecimals()));
 
-    /*: @label:slider An opacity of 0 means completely
+    m_alphaLabel->setTextFormat(Qt::PlainText);
+    /*: @label:slider/plain An opacity of 0 means completely
     transparent. The higher the opacity value increases, the
     more opaque the colour becomes,  until it finally becomes
     completely opaque at the highest possible opacity value. */
-    const QString opacityLabel = tr("Op&acity:");
-    m_alphaGradientSlider->setAccessibleName(opacityLabel);
-    m_alphaLabel->setText(opacityLabel);
+    m_alphaLabel->setText(tr("Op&acity:"));
+
+    /*: @label:slider/plain Accessible
+    name for gradient slider. The higher the opacity value increases, the
+    more opaque the colour becomes,  until it finally becomes
+    completely opaque at the highest possible opacity value. */
+    m_alphaGradientSlider->setAccessibleName(tr("Opacity"));
 
     // HSL spin box
     QList<MultiSpinBoxSection> hslSections = //
@@ -367,25 +391,25 @@ void ColorDialogPrivate::retranslateUi()
         m_oklchSpinBox->setFormat(oklchSections);
     }
 
-    /*: @item Name of the sRGB color space. */
+    /*: @item/plain Name of the sRGB color space. */
     m_rgbGroupBox->setTitle(tr("sRGB"));
 
     if (m_eyedropperButton) {
         // Following KDE’s HIG, if the command requires additional user
         // interaction to complete, at the end of its label there should be an
         // elipsis (…)
-        /*: @action:button (eye dropper/pipette).
+        /*: @action:button/rich (eye dropper/pipette).
         A click on the button transforms the mouse cursor to a cross and lets
         the user choose a color from the screen by doing a left-click.
         Same text as in QColorDialog */
         const auto mnemonic = tr("&Pick screen color…");
         m_eyedropperButton->setToolTip( //
-            richTextMarker + fromMnemonicToRichText(mnemonic));
+            richTextMarker + fromPlainMnemonicToRichText(mnemonic));
         m_eyedropperButton->setShortcut( //
             QKeySequence::mnemonic(mnemonic));
     }
 
-    /*: @info:tooltip Tooltip for the gamut-correction action.
+    /*: @info:tooltip/rich Tooltip for the gamut-correction action.
     The icon for this action is only visible in the UI while the
     color value within the corresponding spinbox is an out-of-gamut
     value. A click on the icon will change the spinbox’s values to
@@ -393,7 +417,7 @@ void ColorDialogPrivate::retranslateUi()
     const auto gamutMnemonic = //
         tr("Click to snap to nearest in-&gamut color");
     const QString gamutTooltip = //
-        richTextMarker + fromMnemonicToRichText(gamutMnemonic);
+        richTextMarker + fromPlainMnemonicToRichText(gamutMnemonic);
     const auto gamutShortcut = QKeySequence::mnemonic(gamutMnemonic);
     m_cielchD50SpinBoxGamutAction->setToolTip(gamutTooltip);
     m_cielchD50SpinBoxGamutAction->setShortcut(gamutShortcut);
@@ -994,7 +1018,8 @@ void ColorDialogPrivate::initialize()
     // does not update the window title on LanguageChange events (probably
     // to avoid confusion, because it’s difficult to tell exactly if the
     // library user did or did not explicitly change the window title.
-    /*: @title:window Default window title. Same text as in QColorDialog */
+    /*: @title:window/plain Default window title. Same
+    text as in QColorDialog */
     q_pointer->setWindowTitle(tr("Select color"));
 
     // Enable size grip
