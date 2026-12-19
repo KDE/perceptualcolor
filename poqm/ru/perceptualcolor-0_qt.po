@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: perceptualcolor-0_qt\n"
-"PO-Revision-Date: 2026-11-24 08:11+0200\n"
+"PO-Revision-Date: 2026-12-18 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -189,12 +189,9 @@ msgstr "&Непрозрачность:"
 
 #. @label:slider/plain Accessible name for gradient slider. The higher the opacity value increases, the more opaque the colour becomes, until it finally becomes completely opaque at the highest possible opacity value.
 #: colordialog.cpp:306
-#, fuzzy
-#| msgctxt "PerceptualColor::ColorDialogPrivate|"
-#| msgid "Op&acity:"
 msgctxt "PerceptualColor::ColorDialogPrivate|"
 msgid "Opacity"
-msgstr "&Непрозрачность:"
+msgstr "Непрозрачность"
 
 #. @item/plain Name of the sRGB color space.
 #: colordialog.cpp:395
