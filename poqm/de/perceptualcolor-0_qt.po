@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: perceptualcolor-0_qt\n"
-"PO-Revision-Date: 2026-05-26 23:13+0200\n"
+"PO-Revision-Date: 2026-12-22 15:02+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #. @info:tooltip/rich In color diagrams, gamuts can take on unusual shapes that may appear visually incorrect. For example, in a chroma‑lightness diagram of the sRGB gamut in Oklch projection at high‑chroma blue hues, the outline resembles a triangle as expected, but also shows a spike extending from the lower‑left corner to the middle of the right edge. This shape is mathematically correct according to the sRGB and Oklch definitions, but users may mistake it for a rendering error. To avoid confusion, an info button is displayed in such cases, showing the following tooltip.
@@ -22,6 +22,8 @@ msgid ""
 "The color gamut shows an unusual shape here, which is correct as defined by "
 "the projection."
 msgstr ""
+"Der Farbraum weist hier eine ungewöhnliche Form auf, was gemäß der "
+"Definition der Projektion korrekt ist."
 
 #. @item/plain Percentage value in a spinbox. Range: 0%–100%.
 #: colordialog.cpp:116
@@ -191,12 +193,9 @@ msgstr "&Deckkraft:"
 
 #. @label:slider/plain Accessible name for gradient slider. The higher the opacity value increases, the more opaque the colour becomes, until it finally becomes completely opaque at the highest possible opacity value.
 #: colordialog.cpp:306
-#, fuzzy
-#| msgctxt "PerceptualColor::ColorDialogPrivate|"
-#| msgid "Op&acity:"
 msgctxt "PerceptualColor::ColorDialogPrivate|"
 msgid "Opacity"
-msgstr "&Deckkraft:"
+msgstr "Deckkraft"
 
 #. @item/plain Name of the sRGB color space.
 #: colordialog.cpp:395
@@ -214,7 +213,8 @@ msgstr "&Farbe vom Bildschirm wählen …"
 #: colordialog.cpp:418
 msgctxt "PerceptualColor::ColorDialogPrivate|"
 msgid "Click to snap to nearest in-&gamut color"
-msgstr "Klicken Sie, um an der nächsten Farbe im &Gamut einzurasten"
+msgstr ""
+"Klicken Sie, um die nächstgelegene Farbe innerhalb des &Farbraums auszuwählen"
 
 #. @item:inlistbox/plain The swatch grid showing the basic colors like yellow, orange, red… Same text as in QColorDialog
 #: colordialog.cpp:430
@@ -244,7 +244,7 @@ msgstr "Farbauswahl"
 #: customcolorpatch.cpp:249
 msgctxt "PerceptualColor::CustomColorPatch|"
 msgid "&Paste"
-msgstr ""
+msgstr "&Einfügen"
 
 #. @item/plain Indicate the selected color in the swatch book. This symbol should be translated to whatever symbol is most appropriate for “selected” in the translation language. Example symbols: ✓ U+2713 CHECK MARK. ✗ U+2717 BALLOT X. ✘ U+2718 HEAVY BALLOT X. ○ U+25CB WHITE CIRCLE. ◯ U+25EF LARGE CIRCLE. Do not use emoji characters as they may render colorful on some systems, so they will ignore the automatically chosen color which is used get best contrast with the background. (Also U+FE0E VARIATION SELECTOR-15 does not prevent colorful rendering.)
 #: swatchbook.cpp:118
